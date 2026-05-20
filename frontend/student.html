@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Portal — Ask questions and submit assignments">
+  <title>Student Portal — Smart Academic Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-animated"></div>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🎓</span>
+        <div>
+          <div class="brand-text gradient-text">Academic AI</div>
+          <div class="brand-sub">Student Portal</div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <button class="nav-item active" data-page="chat">
+          <span class="nav-icon">💬</span> <span>QA Chatbot</span>
+        </button>
+        <button class="nav-item" data-page="submit">
+          <span class="nav-icon">📤</span> <span>Submit Work</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">📋</span> <span>My Submissions</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-initial">S</div>
+          <div>
+            <div class="user-name" id="user-name">Student</div>
+            <div class="user-role" id="user-role">Student</div>
+          </div>
+        </div>
+        <button class="nav-item" id="btn-logout" style="margin-top:8px;color:var(--accent-red)">
+          <span class="nav-icon">🚪</span> <span>Logout</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- PAGE: Chat QA -->
+      <div class="page-tab active" id="page-chat">
+        <div class="page-header">
+          <h1>💬 <span class="gradient-text">AI Question Answering</span></h1>
+          <p>Ask anything about university regulations, scholarships, exams, and more</p>
+        </div>
+
+        <div style="margin-bottom:16px;display:flex;gap:12px;align-items:center">
+          <label style="font-size:0.85rem;color:var(--text-muted);white-space:nowrap">📚 Context:</label>
+          <select id="context-select" class="input-field" style="max-width:300px">
+            <option value="academic_regulations">University Academic Regulations</option>
+          </select>
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" class="input-field" placeholder="Type your question here…">
+            <button id="chat-send" class="btn btn-primary">Send ➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: Submit Work -->
+      <div class="page-tab" id="page-submit">
+        <div class="page-header">
+          <h1>📤 <span class="gradient-text">Submit Assignment</span></h1>
+          <p>Submit your work for review and plagiarism checking</p>
+        </div>
+
+        <div class="glass" style="padding:32px;max-width:700px">
+          <form id="submit-form">
+            <div class="input-group" style="margin-bottom:16px">
+              <label for="sub-title">Assignment Title</label>
+              <input type="text" id="sub-title" class="input-field" placeholder="e.g. Essay on Machine Learning" required>
+            </div>
+            <div class="input-group" style="margin-bottom:24px">
+              <label for="sub-content">Content</label>
+              <textarea id="sub-content" class="input-field" rows="10" placeholder="Paste or type your assignment content here…" required minlength="10"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">📤 Submit Assignment</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PAGE: Submissions History -->
+      <div class="page-tab" id="page-history">
+        <div class="page-header">
+          <h1>📋 <span class="gradient-text">My Submissions</span></h1>
+          <p>Track the status of your submitted assignments</p>
+        </div>
+        <div id="submissions-list"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

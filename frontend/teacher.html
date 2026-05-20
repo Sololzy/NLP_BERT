@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teacher Dashboard — Analytics and Plagiarism Detection">
+  <title>Teacher Dashboard — Smart Academic Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-animated"></div>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🎓</span>
+        <div>
+          <div class="brand-text gradient-text">Academic AI</div>
+          <div class="brand-sub">Teacher Dashboard</div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="plagiarism">
+          <span class="nav-icon">🔍</span> <span>Plagiarism Check</span>
+        </button>
+        <button class="nav-item" data-page="submissions">
+          <span class="nav-icon">📄</span> <span>Submissions</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-initial">T</div>
+          <div>
+            <div class="user-name" id="user-name">Teacher</div>
+            <div class="user-role" id="user-role">Teacher</div>
+          </div>
+        </div>
+        <button class="nav-item" id="btn-logout" style="margin-top:8px;color:var(--accent-red)">
+          <span class="nav-icon">🚪</span> <span>Logout</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- PAGE: Dashboard -->
+      <div class="page-tab active" id="page-dashboard">
+        <div class="page-header">
+          <h1>📊 <span class="gradient-text">Dashboard</span></h1>
+          <p>Overview of student activity and system analytics</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">❓</div>
+            <div class="stat-value" id="stat-questions">0</div>
+            <div class="stat-label">Total Questions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <div class="stat-value" id="stat-submissions">0</div>
+            <div class="stat-label">Total Submissions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔍</div>
+            <div class="stat-value" id="stat-plagiarism">0%</div>
+            <div class="stat-label">Avg Plagiarism Score</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👨‍🎓</div>
+            <div class="stat-value" id="stat-students">0</div>
+            <div class="stat-label">Registered Students</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div class="section">
+            <div class="section-title">🔥 Top Questions</div>
+            <div id="top-questions">
+              <div class="loading-overlay"><span class="spinner"></span></div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">🕐 Recent Activity</div>
+            <div id="recent-activity" class="glass" style="padding:16px;max-height:400px;overflow-y:auto">
+              <div class="loading-overlay"><span class="spinner"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: Plagiarism Checker -->
+      <div class="page-tab" id="page-plagiarism">
+        <div class="page-header">
+          <h1>🔍 <span class="gradient-text">Plagiarism Checker</span></h1>
+          <p>BERT-powered semantic similarity detection — catches paraphrased plagiarism</p>
+        </div>
+
+        <form id="plag-form">
+          <div class="plag-layout">
+            <div class="plag-panel">
+              <label>📗 Source / Reference Text</label>
+              <textarea id="plag-source" class="input-field" rows="10" placeholder="Paste the original reference text here…" required minlength="10"></textarea>
+            </div>
+            <div class="plag-panel">
+              <label>📕 Target / Text to Check</label>
+              <textarea id="plag-target" class="input-field" rows="10" placeholder="Paste the text you want to check for plagiarism…" required minlength="10"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+            <div class="input-group" style="flex:0 0 auto">
+              <label for="plag-threshold">Similarity Threshold</label>
+              <select id="plag-threshold" class="input-field">
+                <option value="0.6">60% (Lenient)</option>
+                <option value="0.7">70% (Moderate)</option>
+                <option value="0.75" selected>75% (Default)</option>
+                <option value="0.8">80% (Strict)</option>
+                <option value="0.9">90% (Very Strict)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="margin-top:auto">🔍 Check Plagiarism</button>
+          </div>
+        </form>
+
+        <div id="plag-results"></div>
+      </div>
+
+      <!-- PAGE: Submissions -->
+      <div class="page-tab" id="page-submissions">
+        <div class="page-header">
+          <h1>📄 <span class="gradient-text">Student Submissions</span></h1>
+          <p>Review and check submitted assignments</p>
+        </div>
+
+        <div class="table-container glass">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Student</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody">
+              <tr><td colspan="5" class="loading-overlay"><span class="spinner"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>
