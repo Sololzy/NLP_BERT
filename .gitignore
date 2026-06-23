@@ -1,0 +1,9 @@
+# Environment files
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local databases (optional, but let's keep database if already tracked)
+# backend/academic_assistant.db is already tracked, so we keep it.

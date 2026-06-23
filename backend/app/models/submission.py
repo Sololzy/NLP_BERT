@@ -17,5 +17,6 @@ class Submission(Base):
     content = Column(Text, nullable=False)
     file_path = Column(String(500), nullable=True)
     submitted_at = Column(DateTime, default=datetime.utcnow)
-    plagiarism_score = Column(Float, nullable=True)
+    plagiarism_score = Column(Float, nullable=True)        # Teacher-checked score
+    auto_plagiarism_score = Column(Float, nullable=True)   # Auto cross-check score
     is_checked = Column(Boolean, default=False)

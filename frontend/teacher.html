@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Teacher Dashboard — Analytics and Plagiarism Detection">
+  <meta name="description" content="Teacher Dashboard — Analytics, Plagiarism Detection, Document Management">
   <title>Teacher Dashboard — Smart Academic Assistant</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -30,6 +30,12 @@
         </button>
         <button class="nav-item" data-page="submissions">
           <span class="nav-icon">📄</span> <span>Submissions</span>
+        </button>
+        <button class="nav-item" data-page="documents">
+          <span class="nav-icon">📁</span> <span>Documents</span>
+        </button>
+        <button class="nav-item" data-page="summarize">
+          <span class="nav-icon">📝</span> <span>Summarize & NER</span>
         </button>
       </div>
 
@@ -137,7 +143,7 @@
       <div class="page-tab" id="page-submissions">
         <div class="page-header">
           <h1>📄 <span class="gradient-text">Student Submissions</span></h1>
-          <p>Review and check submitted assignments</p>
+          <p>Review and check submitted assignments. Auto-plagiarism scores are computed at submission time.</p>
         </div>
 
         <div class="table-container glass">
@@ -147,14 +153,133 @@
                 <th>Title</th>
                 <th>Student</th>
                 <th>Date</th>
-                <th>Status</th>
+                <th>Auto Check</th>
+                <th>Teacher Check</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="submissions-tbody">
-              <tr><td colspan="5" class="loading-overlay"><span class="spinner"></span></td></tr>
+              <tr><td colspan="6" class="loading-overlay"><span class="spinner"></span></td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- PAGE: Document Management -->
+      <div class="page-tab" id="page-documents">
+        <div class="page-header">
+          <h1>📁 <span class="gradient-text">Context Documents</span></h1>
+          <p>Upload TXT or PDF files to add them as QA context sources for students</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+          <!-- Upload Panel -->
+          <div>
+            <div class="section-title">📤 Upload New Document</div>
+            <div class="glass" style="padding:24px">
+              <label class="upload-zone" id="upload-zone" for="file-input">
+                <span class="upload-icon">📄</span>
+                <p>Drag & drop or <strong>click to browse</strong></p>
+                <p style="margin-top:8px;font-size:0.8rem">Supports: <strong>.txt</strong> and <strong>.pdf</strong> (max 10 MB)</p>
+                <input type="file" id="file-input" accept=".txt,.pdf,.text,.md">
+              </label>
+
+              <div id="file-selected" style="display:none;margin-top:16px;padding:12px;border-radius:var(--radius-md);background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2)">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span id="file-icon">📄</span>
+                  <div>
+                    <div id="file-name" style="font-weight:600;font-size:0.9rem"></div>
+                    <div id="file-size" style="font-size:0.78rem;color:var(--text-muted)"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-group" style="margin-top:16px">
+                <label for="doc-title">Custom Title (optional)</label>
+                <input type="text" id="doc-title" class="input-field" placeholder="e.g. Machine Learning Fundamentals">
+              </div>
+
+              <button class="btn btn-primary btn-lg" id="upload-btn" style="width:100%;margin-top:16px" disabled>
+                📤 Upload Document
+              </button>
+            </div>
+          </div>
+
+          <!-- Document List -->
+          <div>
+            <div class="section-title" style="display:flex;justify-content:space-between;align-items:center">
+              📚 Available Documents
+              <button class="btn btn-secondary btn-sm" id="refresh-docs-btn">🔄 Refresh</button>
+            </div>
+            <div id="documents-list">
+              <div class="loading-overlay"><span class="spinner"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: Summarize & NER (Teacher) -->
+      <div class="page-tab" id="page-summarize">
+        <div class="page-header">
+          <h1>📝 <span class="gradient-text">Summarize & NER Tools</span></h1>
+          <p>AI-powered text analysis tools: summarization and named entity recognition</p>
+        </div>
+
+        <!-- Sub-tabs -->
+        <div class="tab-switcher" style="max-width:400px;margin-bottom:24px">
+          <button class="active" data-subtab="sum" id="subtab-sum-btn">📝 Summarize</button>
+          <button data-subtab="ner" id="subtab-ner-btn">🏷️ NER</button>
+        </div>
+
+        <!-- Summarize Sub-tab -->
+        <div id="subtab-sum">
+          <div class="info-panel">
+            <span>ℹ️</span>
+            <span>Model: <strong>sshleifer/distilbart-cnn-12-6</strong> — Abstractive summarization for academic texts.</span>
+          </div>
+          <div class="glass" style="padding:28px;max-width:900px">
+            <form id="teacher-summarize-form">
+              <div class="input-group" style="margin-bottom:16px">
+                <label for="tsum-text">📄 Text to Summarize</label>
+                <textarea id="tsum-text" class="input-field" rows="10" placeholder="Paste text to summarize…" required minlength="50"></textarea>
+              </div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+                <div class="input-group" style="flex:1;min-width:150px">
+                  <label for="tsum-maxlen">Max Length (tokens)</label>
+                  <select id="tsum-maxlen" class="input-field">
+                    <option value="80">Short (~80)</option>
+                    <option value="150" selected>Medium (~150)</option>
+                    <option value="250">Long (~250)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" id="tsum-btn">📝 Generate Summary</button>
+            </form>
+          </div>
+          <div id="teacher-summary-result"></div>
+        </div>
+
+        <!-- NER Sub-tab -->
+        <div id="subtab-ner" style="display:none">
+          <div class="info-panel">
+            <span>ℹ️</span>
+            <span>Model: <strong>dslim/bert-base-NER</strong> — Extract
+              <span class="entity-chip entity-PER">Person<span class="entity-label-tag">PER</span></span>
+              <span class="entity-chip entity-ORG">Org<span class="entity-label-tag">ORG</span></span>
+              <span class="entity-chip entity-LOC">Location<span class="entity-label-tag">LOC</span></span>
+              entities from text.
+            </span>
+          </div>
+          <div class="glass" style="padding:28px;max-width:900px">
+            <form id="teacher-ner-form">
+              <div class="input-group" style="margin-bottom:20px">
+                <label for="tner-text">📄 Input Text</label>
+                <textarea id="tner-text" class="input-field" rows="8" placeholder="Enter text for entity recognition…" required minlength="5"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" id="tner-btn">🏷️ Extract Entities</button>
+            </form>
+          </div>
+          <div id="teacher-ner-result"></div>
         </div>
       </div>
 
@@ -162,6 +287,7 @@
   </div>
 
   <script src="js/api.js"></script>
+  <script src="js/ner_highlight.js"></script>
   <script src="js/teacher.js"></script>
 </body>
 </html>
