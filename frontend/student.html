@@ -17,24 +17,26 @@
         <span class="brand-icon">🎓</span>
         <div>
           <div class="brand-text gradient-text">Academic AI</div>
-          <div class="brand-sub">Student Portal</div>
+          <div class="brand-sub" data-i18n="brand-sub-student">Student Portal</div>
         </div>
       </div>
 
+      <div class="lang-switcher-container"></div>
+
       <div class="sidebar-nav">
-        <button class="nav-item active" data-page="chat">
+        <button class="nav-item active" data-page="chat" data-i18n="nav-qa">
           <span class="nav-icon">💬</span> <span>QA Chatbot</span>
         </button>
-        <button class="nav-item" data-page="summarize">
+        <button class="nav-item" data-page="summarize" data-i18n="nav-summarize">
           <span class="nav-icon">📝</span> <span>Summarize</span>
         </button>
-        <button class="nav-item" data-page="ner">
+        <button class="nav-item" data-page="ner" data-i18n="nav-ner">
           <span class="nav-icon">🏷️</span> <span>Entity Recognition</span>
         </button>
-        <button class="nav-item" data-page="submit">
+        <button class="nav-item" data-page="submit" data-i18n="nav-submit">
           <span class="nav-icon">📤</span> <span>Submit Work</span>
         </button>
-        <button class="nav-item" data-page="history">
+        <button class="nav-item" data-page="history" data-i18n="nav-history">
           <span class="nav-icon">📋</span> <span>My Submissions</span>
         </button>
       </div>
@@ -44,10 +46,10 @@
           <div class="user-avatar" id="user-initial">S</div>
           <div>
             <div class="user-name" id="user-name">Student</div>
-            <div class="user-role" id="user-role">Student</div>
+            <div class="user-role" id="user-role" data-i18n="student">Student</div>
           </div>
         </div>
-        <button class="nav-item" id="btn-logout" style="margin-top:8px;color:var(--accent-red)">
+        <button class="nav-item" id="btn-logout" style="margin-top:8px;color:var(--accent-red)" data-i18n="nav-logout">
           <span class="nav-icon">🚪</span> <span>Logout</span>
         </button>
       </div>
@@ -58,25 +60,77 @@
 
       <!-- PAGE: Chat QA -->
       <div class="page-tab active" id="page-chat">
-        <div class="page-header">
-          <h1>💬 <span class="gradient-text">AI Question Answering</span></h1>
-          <p>Ask anything about university regulations, scholarships, exams, and more</p>
+        <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h1 data-i18n="qa-title">💬 <span class="gradient-text">AI Question Answering</span></h1>
+            <p data-i18n="qa-desc">Ask anything about university regulations, scholarships, exams, and more</p>
+          </div>
+          <button id="btn-export-chat" class="btn btn-secondary" style="margin-bottom:12px; font-size:0.8rem; padding:8px 16px; border-radius:20px; display:inline-flex; align-items:center; gap:6px;" data-i18n="btn-export-chat">
+            📥 Export Chat
+          </button>
         </div>
 
         <!-- Context + Model selectors -->
         <div style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
           <div class="input-group" style="flex:1;min-width:200px">
-            <label style="font-size:0.85rem;color:var(--text-muted)">📚 Context Document:</label>
+            <label style="font-size:0.85rem;color:var(--text-muted)" data-i18n="qa-context-label">📚 Context Document:</label>
             <select id="context-select" class="input-field">
-              <option value="auto">🔍 Auto-Select (SBERT Semantic Search)</option>
+              <option value="auto" data-i18n="qa-context-auto">🔍 Auto-Select (SBERT Semantic Search)</option>
             </select>
           </div>
           <div class="input-group" style="flex:0 0 auto">
-            <label style="font-size:0.85rem;color:var(--text-muted)">🌐 QA Language Model:</label>
+            <label style="font-size:0.85rem;color:var(--text-muted)" data-i18n="qa-model-label">🌐 QA Language Model:</label>
             <div class="model-selector" id="model-selector">
-              <button class="model-btn active" data-model="english" title="deepset/bert-base-cased-squad2">🇺🇸 English</button>
-              <button class="model-btn" data-model="vietnamese" title="nguyenvulebinh/vi-mrc-base">🇻🇳 Tiếng Việt</button>
-              <button class="model-btn" data-model="multilingual" title="deepset/xlm-roberta-large-squad2">🌍 Multilingual</button>
+              <button class="model-btn active" data-model="english" title="deepset/bert-base-cased-squad2" data-i18n="english">
+                <svg class="flag-icon" viewBox="0 0 20 20" width="16" height="16" style="border-radius: 50%;">
+                  <mask id="circle-mask-us">
+                    <circle cx="10" cy="10" r="10" fill="#fff"/>
+                  </mask>
+                  <g mask="url(#circle-mask-us)">
+                    <rect width="20" height="20" fill="#fff"/>
+                    <rect width="20" height="1.54" y="0" fill="#b22234"/>
+                    <rect width="20" height="1.54" y="3.08" fill="#b22234"/>
+                    <rect width="20" height="1.54" y="6.15" fill="#b22234"/>
+                    <rect width="20" height="1.54" y="9.23" fill="#b22234"/>
+                    <rect width="20" height="1.54" y="12.31" fill="#b22234"/>
+                    <rect width="20" height="1.54" y="15.38" fill="#b22234"/>
+                    <rect width="20" height="1.54" y="18.46" fill="#b22234"/>
+                    <rect width="10" height="10" fill="#3c3b6e"/>
+                    <circle cx="2" cy="2" r="0.45" fill="#fff"/>
+                    <circle cx="4" cy="2" r="0.45" fill="#fff"/>
+                    <circle cx="6" cy="2" r="0.45" fill="#fff"/>
+                    <circle cx="8" cy="2" r="0.45" fill="#fff"/>
+                    <circle cx="3" cy="4" r="0.45" fill="#fff"/>
+                    <circle cx="5" cy="4" r="0.45" fill="#fff"/>
+                    <circle cx="7" cy="4" r="0.45" fill="#fff"/>
+                    <circle cx="2" cy="6" r="0.45" fill="#fff"/>
+                    <circle cx="4" cy="6" r="0.45" fill="#fff"/>
+                    <circle cx="6" cy="6" r="0.45" fill="#fff"/>
+                    <circle cx="8" cy="6" r="0.45" fill="#fff"/>
+                  </g>
+                </svg>
+                English
+              </button>
+              <button class="model-btn" data-model="vietnamese" title="nguyenvulebinh/vi-mrc-base" data-i18n="vietnamese">
+                <svg class="flag-icon" viewBox="0 0 20 20" width="16" height="16" style="border-radius: 50%;">
+                  <mask id="circle-mask-vn">
+                    <circle cx="10" cy="10" r="10" fill="#fff"/>
+                  </mask>
+                  <g mask="url(#circle-mask-vn)">
+                    <rect width="20" height="20" fill="#da251d"/>
+                    <polygon points="10,4 11.2,7.8 15.2,7.8 12,10.2 13.2,14 10,11.6 6.8,14 8,10.2 4.8,7.8 8.8,7.8" fill="#ffff00"/>
+                  </g>
+                </svg>
+                Tiếng Việt
+              </button>
+              <button class="model-btn" data-model="multilingual" title="deepset/xlm-roberta-large-squad2" data-i18n="multilingual">
+                <svg class="flag-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                Multilingual
+              </button>
             </div>
           </div>
         </div>
@@ -84,8 +138,8 @@
         <div class="chat-container">
           <div class="chat-messages" id="chat-messages"></div>
           <div class="chat-input-area">
-            <input type="text" id="chat-input" class="input-field" placeholder="Type your question here… (Enter to send)">
-            <button id="chat-send" class="btn btn-primary">Send ➤</button>
+            <input type="text" id="chat-input" class="input-field" data-i18n-placeholder="placeholder-chat" placeholder="Type your question here… (Enter to send)">
+            <button id="chat-send" class="btn btn-primary" data-i18n="btn-send">Send ➤</button>
           </div>
         </div>
       </div>
@@ -93,33 +147,33 @@
       <!-- PAGE: Summarize -->
       <div class="page-tab" id="page-summarize">
         <div class="page-header">
-          <h1>📝 <span class="gradient-text">Text Summarization</span></h1>
-          <p>Generate concise summaries using DistilBART — BERT-based abstractive summarization</p>
+          <h1 data-i18n="sum-title">📝 <span class="gradient-text">Text Summarization</span></h1>
+          <p data-i18n="sum-desc">Generate concise summaries using DistilBART — BERT-based abstractive summarization</p>
         </div>
 
         <div class="info-panel">
           <span>ℹ️</span>
-          <span>Model: <strong>sshleifer/distilbart-cnn-12-6</strong> — Abstractive summarization (generates new sentences, not just extracts). Best for English academic text.</span>
+          <span data-i18n="sum-info">Model: <strong>sshleifer/distilbart-cnn-12-6</strong> — Abstractive summarization (generates new sentences, not just extracts). Best for English academic text.</span>
         </div>
 
         <div class="glass" style="padding:28px;max-width:900px">
           <form id="summarize-form">
             <div class="input-group" style="margin-bottom:16px">
-              <label for="sum-text">📄 Text to Summarize</label>
+              <label for="sum-text" data-i18n="sum-label-text">📄 Text to Summarize</label>
               <textarea id="sum-text" class="input-field" rows="10"
-                placeholder="Paste your academic text here (minimum 50 characters)…" required minlength="50"></textarea>
+                data-i18n-placeholder="sum-placeholder" placeholder="Paste your academic text here (minimum 50 characters)…" required minlength="50"></textarea>
             </div>
             <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px">
               <div class="input-group" style="flex:1;min-width:150px">
-                <label for="sum-maxlen">Max Summary Length (tokens)</label>
+                <label for="sum-maxlen" data-i18n="sum-label-len">Max Summary Length (tokens)</label>
                 <select id="sum-maxlen" class="input-field">
-                  <option value="80">Short (~80 tokens)</option>
-                  <option value="150" selected>Medium (~150 tokens)</option>
-                  <option value="250">Long (~250 tokens)</option>
+                  <option value="80" data-i18n="sum-len-short">Short (~80 tokens)</option>
+                  <option value="150" selected data-i18n="sum-len-medium">Medium (~150 tokens)</option>
+                  <option value="250" data-i18n="sum-len-long">Long (~250 tokens)</option>
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" id="sum-btn">📝 Generate Summary</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="sum-btn" data-i18n="btn-generate-sum">📝 Generate Summary</button>
           </form>
         </div>
 
@@ -129,8 +183,8 @@
       <!-- PAGE: NER -->
       <div class="page-tab" id="page-ner">
         <div class="page-header">
-          <h1>🏷️ <span class="gradient-text">Named Entity Recognition</span></h1>
-          <p>Extract persons, organizations, and locations from academic text using BERT-NER</p>
+          <h1 data-i18n="ner-title">🏷️ <span class="gradient-text">Named Entity Recognition</span></h1>
+          <p data-i18n="ner-desc">Extract persons, organizations, and locations from academic text using BERT-NER</p>
         </div>
 
         <div class="info-panel">
@@ -146,11 +200,11 @@
         <div class="glass" style="padding:28px;max-width:900px">
           <form id="ner-form">
             <div class="input-group" style="margin-bottom:20px">
-              <label for="ner-text">📄 Input Text</label>
+              <label for="ner-text" data-i18n="ner-label-text">📄 Input Text</label>
               <textarea id="ner-text" class="input-field" rows="8"
-                placeholder="Enter text to analyze for named entities…" required minlength="5"></textarea>
+                data-i18n-placeholder="ner-placeholder" placeholder="Enter text to analyze for named entities…" required minlength="5"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" id="ner-btn">🏷️ Extract Entities</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="ner-btn" data-i18n="btn-extract">🏷️ Extract Entities</button>
           </form>
         </div>
 
@@ -160,25 +214,25 @@
       <!-- PAGE: Submit Work -->
       <div class="page-tab" id="page-submit">
         <div class="page-header">
-          <h1>📤 <span class="gradient-text">Submit Assignment</span></h1>
-          <p>Submit your work for review. Automatic plagiarism check will run against all existing submissions.</p>
+          <h1 data-i18n="submit-title">📤 <span class="gradient-text">Submit Assignment</span></h1>
+          <p data-i18n="submit-desc">Submit your work for review. Automatic plagiarism check will run against all existing submissions.</p>
         </div>
 
         <div class="glass" style="padding:32px;max-width:700px">
           <div class="info-panel" style="margin-bottom:20px">
             <span>🔍</span>
-            <span>Your submission will automatically be compared against all existing submissions using BERT semantic similarity.</span>
+            <span data-i18n="submit-info">Your submission will automatically be compared against all existing submissions using BERT semantic similarity.</span>
           </div>
           <form id="submit-form">
             <div class="input-group" style="margin-bottom:16px">
-              <label for="sub-title">Assignment Title</label>
-              <input type="text" id="sub-title" class="input-field" placeholder="e.g. Essay on Machine Learning" required>
+              <label for="sub-title" data-i18n="submit-label-title">Assignment Title</label>
+              <input type="text" id="sub-title" class="input-field" data-i18n-placeholder="submit-placeholder-title" placeholder="e.g. Essay on Machine Learning" required>
             </div>
             <div class="input-group" style="margin-bottom:24px">
-              <label for="sub-content">Content</label>
-              <textarea id="sub-content" class="input-field" rows="10" placeholder="Paste or type your assignment content here…" required minlength="10"></textarea>
+              <label for="sub-content" data-i18n="submit-label-content">Content</label>
+              <textarea id="sub-content" class="input-field" rows="10" data-i18n-placeholder="submit-placeholder-content" placeholder="Paste or type your assignment content here…" required minlength="10"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">📤 Submit Assignment</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn" data-i18n="btn-submit">📤 Submit Assignment</button>
           </form>
         </div>
 
@@ -188,8 +242,8 @@
       <!-- PAGE: Submissions History -->
       <div class="page-tab" id="page-history">
         <div class="page-header">
-          <h1>📋 <span class="gradient-text">My Submissions</span></h1>
-          <p>Track the status of your submitted assignments</p>
+          <h1 data-i18n="history-title">📋 <span class="gradient-text">My Submissions</span></h1>
+          <p data-i18n="history-desc">Track the status of your submitted assignments</p>
         </div>
         <div id="submissions-list"></div>
       </div>
@@ -197,6 +251,7 @@
     </main>
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ner_highlight.js"></script>
   <script src="js/student.js"></script>

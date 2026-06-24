@@ -129,6 +129,48 @@ document.addEventListener('DOMContentLoaded', () => {
   chatSend.addEventListener('click', sendMessage);
   chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
 
+  // ── Export Chat ─────────────────────────────────────
+  const btnExportChat = document.getElementById('btn-export-chat');
+  if (btnExportChat) {
+    btnExportChat.addEventListener('click', () => {
+      const messages = chatMessages.querySelectorAll('.message');
+      if (messages.length === 0) {
+        showToast('No messages to export!', 'info');
+        return;
+      }
+      
+      let exportText = "=== SMART ACADEMIC ASSISTANT CHAT LOG ===\n";
+      exportText += `Exported at: ${new Date().toLocaleString()}\n\n`;
+      
+      messages.forEach(msg => {
+        const isBot = msg.classList.contains('bot');
+        const sender = isBot ? "AI Assistant" : "User";
+        
+        const contentEl = msg.querySelector('.message-content');
+        if (contentEl) {
+          const clone = contentEl.cloneNode(true);
+          const badge = clone.querySelector('.confidence-label, .auto-selected-badge');
+          if (badge) badge.remove();
+          
+          const text = clone.innerText.trim();
+          exportText += `[${sender}]: ${text}\n\n`;
+        }
+      });
+      
+      const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `academic_assistant_chat_${new Date().toISOString().slice(0,10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showToast('Chat history exported successfully!', 'success');
+    });
+  }
+
   // ── Summarize ───────────────────────────────────────
   const sumForm = document.getElementById('summarize-form');
   const sumBtn = document.getElementById('sum-btn');
@@ -317,5 +359,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial load
   loadSubmissions();
-  addMessage('Hello! I\'m your Academic Assistant powered by BERT. Ask me anything about university regulations, scholarships, library services, exams, or internship programs.', 'bot');
+  const greetings = {
+    en: "Hello! I'm your Academic Assistant powered by BERT. Ask me anything about university regulations, scholarships, library services, exams, or internship programs.",
+    vi: "Xin chào! Tôi là Trợ lý Học vụ được hỗ trợ bởi AI BERT. Hãy hỏi tôi bất kỳ điều gì về quy chế học tập, học bổng, dịch vụ thư viện, thi cử hoặc chương trình thực tập."
+  };
+  const activeLang = localStorage.getItem('lang') || 'en';
+  addMessage(greetings[activeLang] || greetings.en, 'bot');
+
+  // Handle language switch events to reload greeting
+  window.addEventListener('languagechange', (e) => {
+    const lang = e.detail.lang;
+    addMessage(greetings[lang] || greetings.en, 'bot');
+  });
 });

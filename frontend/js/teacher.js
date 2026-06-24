@@ -79,6 +79,29 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `).join('');
       }
+
+      // Plagiarism distribution chart logic
+      try {
+        const subsForChart = await api.get('/api/plagiarism/submissions');
+        let safe = 0, warn = 0, danger = 0;
+        subsForChart.forEach(s => {
+          const score = s.is_checked ? s.plagiarism_score : (s.auto_plagiarism_score || 0);
+          if (score > 50) danger++;
+          else if (score > 25) warn++;
+          else safe++;
+        });
+        const total = subsForChart.length || 1;
+        
+        document.getElementById('chart-safe-count').textContent = safe;
+        document.getElementById('chart-warn-count').textContent = warn;
+        document.getElementById('chart-danger-count').textContent = danger;
+        
+        document.getElementById('chart-safe-bar').style.width = ((safe / total) * 100) + '%';
+        document.getElementById('chart-warn-bar').style.width = ((warn / total) * 100) + '%';
+        document.getElementById('chart-danger-bar').style.width = ((danger / total) * 100) + '%';
+      } catch (chartErr) {
+        console.error('Plagiarism chart loading error:', chartErr);
+      }
     } catch (err) { console.error('Dashboard error:', err); }
   }
 

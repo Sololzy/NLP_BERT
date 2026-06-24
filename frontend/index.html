@@ -12,70 +12,72 @@
 
   <div class="login-container">
     <div class="login-card glass">
+      <div class="lang-switcher-container" style="display: flex; justify-content: flex-end; margin-bottom: 10px;"></div>
       <div class="logo">
         <span class="icon">🎓</span>
-        <h1 class="gradient-text">Smart Academic Assistant</h1>
-        <p>BERT-powered QA & Plagiarism Detection</p>
+        <h1 class="gradient-text" data-i18n="login-title">Smart Academic Assistant</h1>
+        <p data-i18n="login-subtitle">BERT-powered QA & Plagiarism Detection</p>
       </div>
 
       <div class="tab-switcher">
-        <button class="active" data-tab="login">Sign In</button>
-        <button data-tab="register">Create Account</button>
+        <button class="active" data-tab="login" data-i18n="tab-signin">Sign In</button>
+        <button data-tab="register" data-i18n="tab-register">Create Account</button>
       </div>
 
       <!-- Login Form -->
       <form id="login-form" class="login-form" style="display:flex">
         <div class="input-group">
-          <label for="login-username">Username</label>
-          <input type="text" id="login-username" class="input-field" placeholder="Enter your username" required>
+          <label for="login-username" data-i18n="label-username">Username</label>
+          <input type="text" id="login-username" class="input-field" data-i18n-placeholder="placeholder-username" placeholder="Enter your username" required>
         </div>
         <div class="input-group">
-          <label for="login-password">Password</label>
-          <input type="password" id="login-password" class="input-field" placeholder="Enter your password" required>
+          <label for="login-password" data-i18n="label-password">Password</label>
+          <input type="password" id="login-password" class="input-field" data-i18n-placeholder="placeholder-password" placeholder="Enter your password" required>
         </div>
-        <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+        <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn-signin">Sign In</button>
       </form>
 
       <!-- Register Form -->
       <form id="register-form" class="login-form" style="display:none">
         <div class="input-group">
-          <label for="reg-fullname">Full Name</label>
-          <input type="text" id="reg-fullname" class="input-field" placeholder="John Doe" required>
+          <label for="reg-fullname" data-i18n="label-fullname">Full Name</label>
+          <input type="text" id="reg-fullname" class="input-field" data-i18n-placeholder="placeholder-fullname" placeholder="John Doe" required>
         </div>
         <div class="input-group">
-          <label for="reg-username">Username</label>
-          <input type="text" id="reg-username" class="input-field" placeholder="johndoe" required minlength="3">
+          <label for="reg-username" data-i18n="label-username">Username</label>
+          <input type="text" id="reg-username" class="input-field" data-i18n-placeholder="placeholder-username" placeholder="johndoe" required minlength="3">
         </div>
         <div class="input-group">
-          <label for="reg-email">Email</label>
-          <input type="email" id="reg-email" class="input-field" placeholder="john@university.edu" required>
+          <label for="reg-email" data-i18n="label-email">Email</label>
+          <input type="email" id="reg-email" class="input-field" data-i18n-placeholder="placeholder-email" placeholder="john@university.edu" required>
         </div>
         <div class="input-group">
-          <label for="reg-password">Password</label>
-          <input type="password" id="reg-password" class="input-field" placeholder="Min 6 characters" required minlength="6">
+          <label for="reg-password" data-i18n="label-password">Password</label>
+          <input type="password" id="reg-password" class="input-field" data-i18n-placeholder="placeholder-password" placeholder="Min 6 characters" required minlength="6">
         </div>
         <div class="input-group">
-          <label for="reg-confirm">Confirm Password</label>
-          <input type="password" id="reg-confirm" class="input-field" placeholder="Re-enter password" required>
+          <label for="reg-confirm" data-i18n="label-confirm">Confirm Password</label>
+          <input type="password" id="reg-confirm" class="input-field" data-i18n-placeholder="placeholder-confirm" placeholder="Re-enter password" required>
         </div>
         <div class="input-group">
-          <label>Select Your Role</label>
+          <label data-i18n="label-select-role">Select Your Role</label>
           <div class="role-selector">
             <div class="role-option selected" data-role="student">
               <span class="role-icon">🎒</span>
-              <span class="role-label">Student</span>
+              <span class="role-label" data-i18n="student">Student</span>
             </div>
             <div class="role-option" data-role="teacher">
               <span class="role-icon">👨‍🏫</span>
-              <span class="role-label">Teacher</span>
+              <span class="role-label" data-i18n="teacher">Teacher</span>
             </div>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-lg">Create Account</button>
+        <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn-register">Create Account</button>
       </form>
     </div>
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
 </body>

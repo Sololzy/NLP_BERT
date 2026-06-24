@@ -17,24 +17,26 @@
         <span class="brand-icon">🎓</span>
         <div>
           <div class="brand-text gradient-text">Academic AI</div>
-          <div class="brand-sub">Teacher Dashboard</div>
+          <div class="brand-sub" data-i18n="brand-sub-teacher">Teacher Dashboard</div>
         </div>
       </div>
 
+      <div class="lang-switcher-container"></div>
+
       <div class="sidebar-nav">
-        <button class="nav-item active" data-page="dashboard">
+        <button class="nav-item active" data-page="dashboard" data-i18n="nav-dashboard">
           <span class="nav-icon">📊</span> <span>Dashboard</span>
         </button>
-        <button class="nav-item" data-page="plagiarism">
+        <button class="nav-item" data-page="plagiarism" data-i18n="nav-plagiarism">
           <span class="nav-icon">🔍</span> <span>Plagiarism Check</span>
         </button>
-        <button class="nav-item" data-page="submissions">
+        <button class="nav-item" data-page="submissions" data-i18n="nav-submissions">
           <span class="nav-icon">📄</span> <span>Submissions</span>
         </button>
-        <button class="nav-item" data-page="documents">
+        <button class="nav-item" data-page="documents" data-i18n="nav-documents">
           <span class="nav-icon">📁</span> <span>Documents</span>
         </button>
-        <button class="nav-item" data-page="summarize">
+        <button class="nav-item" data-page="summarize" data-i18n="nav-sum-ner">
           <span class="nav-icon">📝</span> <span>Summarize & NER</span>
         </button>
       </div>
@@ -44,10 +46,10 @@
           <div class="user-avatar" id="user-initial">T</div>
           <div>
             <div class="user-name" id="user-name">Teacher</div>
-            <div class="user-role" id="user-role">Teacher</div>
+            <div class="user-role" id="user-role" data-i18n="teacher">Teacher</div>
           </div>
         </div>
-        <button class="nav-item" id="btn-logout" style="margin-top:8px;color:var(--accent-red)">
+        <button class="nav-item" id="btn-logout" style="margin-top:8px;color:var(--accent-red)" data-i18n="nav-logout">
           <span class="nav-icon">🚪</span> <span>Logout</span>
         </button>
       </div>
@@ -59,42 +61,76 @@
       <!-- PAGE: Dashboard -->
       <div class="page-tab active" id="page-dashboard">
         <div class="page-header">
-          <h1>📊 <span class="gradient-text">Dashboard</span></h1>
-          <p>Overview of student activity and system analytics</p>
+          <h1 data-i18n="dashboard-title">📊 <span class="gradient-text">Dashboard</span></h1>
+          <p data-i18n="dashboard-desc">Overview of student activity and system analytics</p>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-icon">❓</div>
             <div class="stat-value" id="stat-questions">0</div>
-            <div class="stat-label">Total Questions</div>
+            <div class="stat-label" data-i18n="stat-total-q">Total Questions</div>
           </div>
           <div class="stat-card">
             <div class="stat-icon">📄</div>
             <div class="stat-value" id="stat-submissions">0</div>
-            <div class="stat-label">Total Submissions</div>
+            <div class="stat-label" data-i18n="stat-total-sub">Total Submissions</div>
           </div>
           <div class="stat-card">
             <div class="stat-icon">🔍</div>
             <div class="stat-value" id="stat-plagiarism">0%</div>
-            <div class="stat-label">Avg Plagiarism Score</div>
+            <div class="stat-label" data-i18n="stat-avg-plag">Avg Plagiarism Score</div>
           </div>
           <div class="stat-card">
             <div class="stat-icon">👨‍🎓</div>
             <div class="stat-value" id="stat-students">0</div>
-            <div class="stat-label">Registered Students</div>
+            <div class="stat-label" data-i18n="stat-reg-students">Registered Students</div>
+          </div>
+        </div>
+
+        <!-- Plagiarism Score Distribution Chart -->
+        <div class="section glass" style="margin-bottom:24px; padding:20px;">
+          <div class="section-title" style="margin-bottom:16px;" data-i18n="plag-dist-title">📊 Plagiarism Score Distribution</div>
+          <div style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
+            <div style="flex:1; min-width:180px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.85rem;">
+                <span data-i18n="plag-dist-safe">Safe (0-25%)</span>
+                <span id="chart-safe-count" style="font-weight:700; color:var(--accent-green);">0</span>
+              </div>
+              <div style="background:rgba(255,255,255,0.06); height:12px; border-radius:6px; overflow:hidden;">
+                <div id="chart-safe-bar" style="background:var(--accent-green); height:100%; width:0%; transition:width 0.5s ease-out;"></div>
+              </div>
+            </div>
+            <div style="flex:1; min-width:180px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.85rem;">
+                <span data-i18n="plag-dist-warning">Warning (26-50%)</span>
+                <span id="chart-warn-count" style="font-weight:700; color:var(--accent-yellow);">0</span>
+              </div>
+              <div style="background:rgba(255,255,255,0.06); height:12px; border-radius:6px; overflow:hidden;">
+                <div id="chart-warn-bar" style="background:var(--accent-yellow); height:100%; width:0%; transition:width 0.5s ease-out;"></div>
+              </div>
+            </div>
+            <div style="flex:1; min-width:180px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.85rem;">
+                <span data-i18n="plag-dist-danger">High Risk (>50%)</span>
+                <span id="chart-danger-count" style="font-weight:700; color:var(--accent-red);">0</span>
+              </div>
+              <div style="background:rgba(255,255,255,0.06); height:12px; border-radius:6px; overflow:hidden;">
+                <div id="chart-danger-bar" style="background:var(--accent-red); height:100%; width:0%; transition:width 0.5s ease-out;"></div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
           <div class="section">
-            <div class="section-title">🔥 Top Questions</div>
+            <div class="section-title" data-i18n="top-questions">🔥 Top Questions</div>
             <div id="top-questions">
               <div class="loading-overlay"><span class="spinner"></span></div>
             </div>
           </div>
           <div class="section">
-            <div class="section-title">🕐 Recent Activity</div>
+            <div class="section-title" data-i18n="recent-activity">🕐 Recent Activity</div>
             <div id="recent-activity" class="glass" style="padding:16px;max-height:400px;overflow-y:auto">
               <div class="loading-overlay"><span class="spinner"></span></div>
             </div>
@@ -105,25 +141,25 @@
       <!-- PAGE: Plagiarism Checker -->
       <div class="page-tab" id="page-plagiarism">
         <div class="page-header">
-          <h1>🔍 <span class="gradient-text">Plagiarism Checker</span></h1>
-          <p>BERT-powered semantic similarity detection — catches paraphrased plagiarism</p>
+          <h1 data-i18n="plag-title">🔍 <span class="gradient-text">Plagiarism Checker</span></h1>
+          <p data-i18n="plag-desc">BERT-powered semantic similarity detection — catches paraphrased plagiarism</p>
         </div>
 
         <form id="plag-form">
           <div class="plag-layout">
             <div class="plag-panel">
-              <label>📗 Source / Reference Text</label>
-              <textarea id="plag-source" class="input-field" rows="10" placeholder="Paste the original reference text here…" required minlength="10"></textarea>
+              <label data-i18n="plag-label-src">📗 Source / Reference Text</label>
+              <textarea id="plag-source" class="input-field" rows="10" data-i18n-placeholder="plag-placeholder-src" placeholder="Paste the original reference text here…" required minlength="10"></textarea>
             </div>
             <div class="plag-panel">
-              <label>📕 Target / Text to Check</label>
-              <textarea id="plag-target" class="input-field" rows="10" placeholder="Paste the text you want to check for plagiarism…" required minlength="10"></textarea>
+              <label data-i18n="plag-label-tgt">📕 Target / Text to Check</label>
+              <textarea id="plag-target" class="input-field" rows="10" data-i18n-placeholder="plag-placeholder-tgt" placeholder="Paste the text you want to check for plagiarism…" required minlength="10"></textarea>
             </div>
           </div>
 
           <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap">
             <div class="input-group" style="flex:0 0 auto">
-              <label for="plag-threshold">Similarity Threshold</label>
+              <label for="plag-threshold" data-i18n="plag-label-threshold">Similarity Threshold</label>
               <select id="plag-threshold" class="input-field">
                 <option value="0.6">60% (Lenient)</option>
                 <option value="0.7">70% (Moderate)</option>
@@ -132,7 +168,7 @@
                 <option value="0.9">90% (Very Strict)</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="margin-top:auto">🔍 Check Plagiarism</button>
+            <button type="submit" class="btn btn-primary btn-lg" style="margin-top:auto" data-i18n="btn-check-plag">🔍 Check Plagiarism</button>
           </div>
         </form>
 
@@ -286,6 +322,7 @@
     </main>
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ner_highlight.js"></script>
   <script src="js/teacher.js"></script>
