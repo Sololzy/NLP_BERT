@@ -34,7 +34,7 @@ QA_MODELS = {
     "vietnamese": QA_MODEL_VI,
     "multilingual": QA_MODEL_MULTI,
 }
-DEFAULT_QA_MODEL = "english"
+DEFAULT_QA_MODEL = "vietnamese"
 
 
 def _load_pipeline(model_key: str = DEFAULT_QA_MODEL):

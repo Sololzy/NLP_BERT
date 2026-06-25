@@ -28,19 +28,21 @@ router = APIRouter(prefix="/api/qa", tags=["Question Answering"])
 
 # ── Schemas (inline for simplicity) ─────────────────────
 class QARequest(BaseModel):
+    model_config = {"protected_namespaces": ()}
     question: str = Field(..., min_length=3)
     context_id: str = Field(default="auto")
-    model_key: str = Field(default="english", pattern="^(english|vietnamese|multilingual)$")
+    model_key: str = Field(default="vietnamese", pattern="^(english|vietnamese|multilingual)$")
 
 
 class QAResponse(BaseModel):
+    model_config = {"protected_namespaces": ()}
     answer: str
     confidence: float
     confidence_label: str
     context_used: str
     question: str
     auto_selected: bool = False
-    model_used: str = "english"
+    model_used: str = "vietnamese"
 
 
 class QAHistoryItem(BaseModel):

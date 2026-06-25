@@ -24,8 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── QA Model Selector ───────────────────────────────
   const modelBtns = document.querySelectorAll('.model-btn');
-  let currentModel = 'english';
+  const activeLang = localStorage.getItem('lang') || 'vi';
+  let currentModel = activeLang === 'vi' ? 'vietnamese' : 'english';
+  // Auto-activate the correct model button on load
   modelBtns.forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.model === currentModel) btn.classList.add('active');
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       modelBtns.forEach(b => b.classList.remove('active'));
@@ -363,8 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
     en: "Hello! I'm your Academic Assistant powered by BERT. Ask me anything about university regulations, scholarships, library services, exams, or internship programs.",
     vi: "Xin chào! Tôi là Trợ lý Học vụ được hỗ trợ bởi AI BERT. Hãy hỏi tôi bất kỳ điều gì về quy chế học tập, học bổng, dịch vụ thư viện, thi cử hoặc chương trình thực tập."
   };
-  const activeLang = localStorage.getItem('lang') || 'en';
-  addMessage(greetings[activeLang] || greetings.en, 'bot');
+  const currentLang = localStorage.getItem('lang') || 'vi';
+  addMessage(greetings[currentLang] || greetings.vi, 'bot');
 
   // Handle language switch events to reload greeting
   window.addEventListener('languagechange', (e) => {

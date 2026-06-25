@@ -40,7 +40,7 @@ ALLOWED_ORIGINS: list[str] = [o.strip() for o in _origins_raw.split(",") if o.st
 QA_MODEL_NAME = "deepset/bert-base-cased-squad2"          # English BERT QA
 QA_MODEL_VI   = "nguyenvulebinh/vi-mrc-base"              # Vietnamese MRC (lighter than large)
 QA_MODEL_MULTI = "deepset/xlm-roberta-large-squad2"       # Multilingual (EN + VI)
-SBERT_MODEL_NAME = "all-MiniLM-L6-v2"
+SBERT_MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
 
 # Summarization
 SUMMARIZE_MODEL_NAME = "sshleifer/distilbart-cnn-12-6"
